@@ -17,7 +17,12 @@ It has no server, no build step, and no API keys, so it runs on free GitHub Page
 3. Go to **Settings → Pages**. Under "Build and deployment", set **Source: Deploy from a branch**, then **Branch: `main` / `(root)`**, and click **Save**.
 4. After a minute or two the site is live at `https://YOUR-USERNAME.github.io/ai-guardrails-letters/`.
 
-To use a custom domain such as `writecongressai.org`, add it under **Settings → Pages → Custom domain**.
+This site's address is **ai-rules-now.org**. The `CNAME` file in this folder tells GitHub Pages to use that address. Keep it in the repo.
+
+To connect the address (bought on Cloudflare):
+1. GitHub repo → **Settings → Pages** → **Custom domain**: `ai-rules-now.org` → **Save**.
+2. Cloudflare → `ai-rules-now.org` → **DNS → Records**. Add four **A** records named `@` pointing to `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`, plus a **CNAME** named `www` pointing to `YOUR-GITHUB-USERNAME.github.io`. Set every record to **DNS only** (gray cloud), not Proxied.
+3. Once GitHub shows a green check, turn on **Enforce HTTPS**.
 
 ---
 
@@ -71,7 +76,7 @@ Only the step is counted, never what anyone typed: no names, addresses, or lette
 
 Browsers save copies of the site's files to load faster. That means your changes might not show up right away. To make sure everyone gets the newest version:
 
-1. In `index.html`, near the top and bottom, find `?v=20261221d` (it appears 4 times). Change it to something new, like `?v=20261221d`, everywhere it appears. Do the same in `flyer.html`.
+1. In `index.html`, near the top and bottom, find `?v=20261221e` (it appears 4 times). Change it to something new, like `?v=20261221e`, everywhere it appears. Do the same in `flyer.html`.
 2. On your own computer, press **Ctrl+Shift+R** (Windows) or **Cmd+Shift+R** (Mac) to reload the page fresh.
 
 ## Keeping the content current

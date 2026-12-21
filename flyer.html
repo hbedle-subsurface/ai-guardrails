@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AI Rules Now flyer</title>
   <meta name="robots" content="noindex">
-  <link rel="stylesheet" href="styles.css?v=20261221d">
+  <link rel="stylesheet" href="styles.css?v=20261221e">
   <style>
     @page { size: letter; margin: 0.6in; }
     body { background: #fff; font-size: 21px; }
@@ -41,12 +41,12 @@
     <p class="foot">Free. Not tied to any political party. Nothing you type is saved.</p>
     <p class="noprint"><button type="button" class="btn primary" onclick="window.print()">Print this flyer</button></p>
   </main>
-  <script src="qr.js?v=20261221d"></script>
+  <script src="qr.js?v=20261221e"></script>
   <script>
     (function () {
       // The site's address: the folder this flyer lives in.
       var site = location.href.split("#")[0].split("?")[0].replace(/flyer\.html$/, "");
-      document.getElementById("url").textContent = site.replace(/^https?:\/\//, "");
+      document.getElementById("url").textContent = site.replace(/^https?:\/\//, "").replace(/\/$/, "");
       if (window.makeQRSvg) document.getElementById("qr").innerHTML = window.makeQRSvg(site, 250);
       if (/[?&]print=1/.test(location.search)) {
         var go = function () { setTimeout(function () { window.print(); }, 150); };
