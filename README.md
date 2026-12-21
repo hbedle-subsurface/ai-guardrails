@@ -1,0 +1,65 @@
+# Write Congress About AI Guardrails
+
+A small static website. Visitors use it to:
+
+1. **Find their two U.S. senators and their U.S. representative** from their street address.
+2. **Pick their main AI concerns**, such as data centers, state preemption, frontier AI safety, kids and chatbots, jobs, deepfakes, civil rights, and national security.
+3. **Get a personalized letter for each member**, with one-click copy, a link to that member's official contact form, a phone number, and a printable version for mail.
+
+It has no server, no build step, and no API keys, so it runs on free GitHub Pages hosting.
+
+---
+
+## Publish it on GitHub Pages (about 5 minutes)
+
+1. Sign in at github.com, then click **New repository**. Name it something like `ai-guardrails-letters` and make it **Public**.
+2. On the new repo page, click **"uploading an existing file"**. Drag in all the files from this folder: `index.html`, `styles.css`, `app.js`, `concerns.js`, `README.md`, `.nojekyll`. Then click **Commit changes**.
+3. Go to **Settings → Pages**. Under "Build and deployment", set **Source: Deploy from a branch**, then **Branch: `main` / `(root)`**, and click **Save**.
+4. After a minute or two the site is live at `https://YOUR-USERNAME.github.io/ai-guardrails-letters/`.
+
+To use a custom domain such as `writecongressai.org`, add it under **Settings → Pages → Custom domain**.
+
+---
+
+## How it finds the right members
+
+| Piece | Source | Notes |
+|---|---|---|
+| Current senators and representatives, with contact form URL, phone, and D.C. office | [`@unitedstates/congress-legislators`](https://github.com/unitedstates/congress-legislators) (public domain), loaded **live** each visit | Volunteers maintain this list and update it shortly after members are sworn in, so the site picks up the **new Congress (Jan 3, 2027)** without any changes from you. |
+| Address → congressional district | [U.S. Census Bureau Geocoder](https://geocoding.geo.census.gov/geocoder/) (free, no key) | The site automatically uses the newest congressional-district layer the Census offers. Visitors can always pick their representative by hand, and there's a link to house.gov's official finder. |
+
+**Why not email addresses?** Members of Congress don't publish public email addresses. Every office takes messages through an official web contact form that checks you're a constituent. This site writes the letter, copies it, and opens the correct form. Visitors paste the letter and submit.
+
+**Privacy:** the address goes only to the Census geocoder. Nothing is stored, logged, or sent anywhere else.
+
+### Things to know around January 3, 2027
+- Until the new Congress is sworn in, the site shows a "timing note" telling visitors that a departing member may receive their letter.
+- After Jan 3, if the public member list still includes members whose terms have ended, a yellow banner asks visitors to double-check at senate.gov and house.gov. The banner disappears once the data is updated.
+- Several states redrew their House districts for 2026. If the Census geocoder hasn't published the new district layer yet, a visitor in one of those states may be matched to an old district number. The "Choose from your state's House members" dropdown lets them correct it.
+
+---
+
+## Make it yours
+
+- **Header and "Why we built this":** open `index.html` and look for the `HEADER` and `WHY WE BUILT THIS` sections near the top. Change the words to fit your group. For example, sign it with your group's name or your first names and your town.
+- **Keep it simple:** everything on the site is written at about a 6th–8th grade reading level. If you add text, use short sentences and everyday words.
+
+## Keeping the content current
+
+All issue text and news lives in **`concerns.js`**, which is plain text you can edit right on github.com (click the file, then the ✏️ pencil):
+
+- `SITE.asOf`: the "Updated …" date.
+- `NEWS`: the timeline under "What's happening now".
+- `CONCERNS`: each issue's title, "what's happening" text, source links, and the paragraph it adds to the letter. To add an issue, copy an existing `{ ... },` block and change it. Give it a new `id`.
+
+Commit the change and the live site updates within a minute or two.
+
+## Files
+
+```
+index.html   page structure
+styles.css   look and feel
+app.js       lookup + letter logic (no dependencies)
+concerns.js  ← the content you'll edit
+.nojekyll    tells GitHub Pages to serve files as-is
+```
