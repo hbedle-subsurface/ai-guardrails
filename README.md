@@ -13,7 +13,7 @@ It has no server, no build step, and no API keys, so it runs on free GitHub Page
 ## Publish it on GitHub Pages (about 5 minutes)
 
 1. Sign in at github.com, then click **New repository**. Name it something like `ai-guardrails-letters` and make it **Public**.
-2. On the new repo page, click **"uploading an existing file"**. Drag in everything from this folder, including the `fonts` folder: `index.html`, `styles.css`, `app.js`, `concerns.js`, `README.md`, `.nojekyll`, `flyer.html`, `qr.js`, `fonts/`. Then click **Commit changes**.
+2. On the new repo page, click **"uploading an existing file"**. Drag in everything from this folder, including the `fonts` folder: `index.html`, `styles.css`, `app.js`, `concerns.js`, `README.md`, `.nojekyll`, `flyer.html`, `qr.js`, `icons.js`, `fonts/`. Then click **Commit changes**.
 3. Go to **Settings → Pages**. Under "Build and deployment", set **Source: Deploy from a branch**, then **Branch: `main` / `(root)`**, and click **Save**.
 4. After a minute or two the site is live at `https://YOUR-USERNAME.github.io/ai-guardrails-letters/`.
 
@@ -74,7 +74,7 @@ All issue text and news lives in **`concerns.js`**, which is plain text you can 
 - `SITE.asOf`: the "Updated …" date.
 - `NEWS`: the timeline under "What's happening now".
 - `SITE.shareMessage`: the message people copy for texts, emails, church bulletins, and group chats.
-- `CONCERNS`: each issue's title, "what's happening" text, source links, and the paragraph it adds to the letter. To add an issue, copy an existing `{ ... },` block and change it. Give it a new `id`.
+- `CONCERNS`: each issue's title, "what's happening" text, source links, and the paragraph it adds to the letter. To add an issue, copy an existing `{ ... },` block and change it. Give it a new `id`. To give it a picture, add a matching entry in `icons.js`. Without one, it shows a plain circle.
 
 Commit the change and the live site updates within a minute or two.
 
@@ -87,6 +87,7 @@ app.js       lookup + letter logic (no dependencies)
 concerns.js  ← the content you'll edit
 .nojekyll    tells GitHub Pages to serve files as-is
 flyer.html   printable one-page flyer with a QR code
+icons.js     the little pictures on each concern box
 qr.js        makes the QR code (MIT license, Kazuhiko Arase)
 fonts/       Lora + Fira Sans (free, open license), hosted with the site
 ```

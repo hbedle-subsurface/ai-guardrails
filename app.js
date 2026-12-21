@@ -246,34 +246,57 @@
     });
   }
 
+  function iconSvg(id) {
+    var inner = (window.ICONS && window.ICONS[id]) || '<circle cx="16" cy="16" r="10"/>';
+    return '<svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + inner + "</svg>";
+  }
+
   function renderConcerns() {
     var wrap = $("concernList");
     (window.CONCERNS || []).forEach(function (c) {
-      var box = el("input", { type: "checkbox", id: "c_" + c.id, value: c.id });
-      var top = el("label", { class: "concern-top", for: "c_" + c.id }, [
-        box,
-        el("span", null, [
-          el("span", { class: "concern-title", text: c.title }),
-          el("span", { class: "concern-sum", text: c.summary })
-        ])
+      var box = el("input", { type: "checkbox", id: "c_" + c.id, value: c.id, class: "tile-check" });
+      var icon = el("span", { class: "tile-icon", "aria-hidden": "true" }); icon.innerHTML = iconSvg(c.id);
+      var tick = el("span", { class: "tile-tick", "aria-hidden": "true" });
+      tick.innerHTML = '<svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>';
+      var hit = el("label", { class: "tile-hit", for: "c_" + c.id }, [
+        box, icon, tick,
+        el("span", { class: "tile-title", text: c.title }),
+        el("span", { class: "tile-sum", text: c.summary })
       ]);
-      var src = el("div", { class: "src" });
-      (c.sources || []).forEach(function (s) {
-        if (safeUrl(s.url)) src.appendChild(el("a", { href: s.url, target: "_blank", rel: "noopener", text: s.label + "" }));
-      });
-      var det = el("details", null, [
-        el("summary", { text: "Learn more" }),
-        el("p", { text: c.now }),
-        src
-      ]);
-      var card = el("div", { class: "concern" }, [top, det]);
-      box.addEventListener("change", function () {
-        card.classList.toggle("on", box.checked);
-        var n = selectedConcerns().length;
-        setStatus("buildStatus", n > 3 ? "Tip: shorter letters about 1–3 issues usually work best." : "");
-      });
-      wrap.appendChild(card);
+      var more = el("button", { type: "button", class: "tile-more", text: "Learn more", "aria-label": "Learn more: " + c.title });
+      more.addEventListener("click", function () { openLearn(c); });
+      var tile = el("div", { class: "tile" }, [hit, more]);
+      box.addEventListener("change", function () { tile.classList.toggle("on", box.checked); updatePickCount(); });
+      wrap.appendChild(tile);
     });
+    $("learnClose").addEventListener("click", function () { $("learnDialog").close(); });
+    $("learnDialog").addEventListener("click", function (e) { if (e.target === $("learnDialog")) $("learnDialog").close(); });
+  }
+
+  function updatePickCount() {
+    var n = selectedConcerns().length;
+    var msg = n === 0 ? "" : n === 1 ? "1 picked. You can pick up to 2 more, or go on below." :
+      n <= 3 ? n + " picked." + (n < 3 ? " You can pick 1 more, or go on below." : " Great, that's a strong letter.") :
+      n + " picked. Tip: letters about 1 to 3 issues usually work best.";
+    $("pickCount").textContent = msg;
+    setStatus("buildStatus", "");
+  }
+
+  function openLearn(c) {
+    var d = $("learnDialog");
+    $("learnIcon").innerHTML = iconSvg(c.id);
+    $("learnTitle").textContent = c.title;
+    $("learnText").textContent = c.now;
+    var src = $("learnSources"); src.innerHTML = "";
+    (c.sources || []).forEach(function (s) {
+      if (safeUrl(s.url)) src.appendChild(el("a", { href: s.url, target: "_blank", rel: "noopener", text: s.label }));
+    });
+    var box = $("c_" + c.id), add = $("learnAdd");
+    add.textContent = box.checked ? "Remove from my letter" : "Add this to my letter";
+    add.onclick = function () {
+      box.checked = !box.checked; box.dispatchEvent(new Event("change")); d.close();
+    };
+    if (d.showModal) d.showModal(); else d.setAttribute("open", "");
   }
 
   function selectedConcerns() {
@@ -390,6 +413,7 @@
     }
 
     $("members").hidden = false;
+    $("whoPanel").hidden = true;
   }
 
   function stateName(code) {

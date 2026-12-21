@@ -15,13 +15,13 @@
   <a class="skip" href="#step1">Skip to the letter form</a>
 
   <header class="topbar">
-    <div class="col">
+    <div class="col wide">
       <p class="wordmark">Parents for AI Safety</p>
     </div>
   </header>
 
   <!-- ========== HEADER: our letter to Congress (also "why we built this") ========== -->
-  <section class="opening" aria-labelledby="openTitle">
+  <section class="opening col wide" aria-labelledby="openTitle">
     <article class="sheet hero-sheet">
       <p class="salutation">Dear Congress,</p>
       <h1 id="openTitle">We're parents. We're worried about AI. And you need to hear from us.</h1>
@@ -33,15 +33,21 @@
       <p class="signoff">Sincerely,<br><span>Parents who care about our kids' future</span></p>
     </article>
 
-    <div class="col cta-row">
-      <p class="cta-lead">You don't have to be a parent to care about this. Grandparents, teachers, neighbors, church members, anyone who's worried about where AI is headed: add your voice. It takes about 5 minutes, and you don't need to know anything about technology or politics.</p>
+    <div class="cta-row">
+      <h2 class="cta-title">Add your voice</h2>
+      <p class="cta-lead">You don't have to be a parent to care about this. Grandparents, teachers, neighbors, church members: if you're worried about where AI is headed, Congress needs to hear from you too.</p>
+      <ol class="mini-steps">
+        <li><strong>Tell us where you live.</strong> We find your 2 senators and 1 representative.</li>
+        <li><strong>Pick what worries you.</strong> We write the letter for you.</li>
+        <li><strong>Send it.</strong> Copy, paste, done. About 5 minutes in all.</li>
+      </ol>
       <a class="btn primary big" href="#step1">Start my letter</a>
       <p class="fineprint">Free. Not tied to any political party. We don't save anything you type.</p>
       <p class="fineprint">Know someone who'd want to do this? <a href="#passiton">Pass it on to friends, neighbors, or your church or community group.</a></p>
     </div>
   </section>
 
-  <main class="col">
+  <main class="col wide">
 
     <div id="staleBanner" class="note warn" hidden></div>
 
@@ -55,6 +61,7 @@
         </div>
       </div>
 
+      <div class="two-col">
       <form id="lookupForm" class="panel grid" novalidate>
         <label class="span2">Your name
           <input id="fullName" autocomplete="name" required placeholder="Example: Mary Johnson">
@@ -82,6 +89,16 @@
         </div>
       </form>
 
+      <aside class="side">
+      <div id="whoPanel" class="who">
+        <h3>Who represents you in Congress?</h3>
+        <p>Every American has <strong>3 people</strong> in Congress who work for them:</p>
+        <ul>
+          <li><strong>2 U.S. senators</strong>, who represent your whole state.</li>
+          <li><strong>1 U.S. representative</strong>, who represents your part of the state.</li>
+        </ul>
+        <p>Many people don't know their names, and that's okay. We'll find them for you.</p>
+      </div>
       <div id="members" class="members" hidden>
         <h3>These are the people who represent you</h3>
         <div id="memberCards" class="member-list"></div>
@@ -91,6 +108,8 @@
           <p class="small">Not sure? The <a href="https://www.house.gov/representatives/find-your-representative" target="_blank" rel="noopener">official House website can look it up by ZIP code</a>.</p>
         </div>
       </div>
+      </aside>
+      </div>
     </section>
 
     <!-- ========== STEP 2 ========== -->
@@ -99,11 +118,25 @@
         <span class="step-num" aria-hidden="true">2</span>
         <div>
           <h2 id="s2title">What worries you most about AI?</h2>
-          <p class="help">Check 1, 2, or 3 boxes and we'll write the letter for you. Click "Learn more" on any of them to read what's going on.</p>
+          <p class="help">Tap 1, 2, or 3 boxes and we'll write the letter for you. Tap "Learn more" on any box to read what's going on.</p>
         </div>
       </div>
 
-      <div id="concernList" class="panel concerns"></div>
+      <div id="concernList" class="tiles" role="group" aria-label="AI concerns"></div>
+      <p id="pickCount" class="pick-count" aria-live="polite"></p>
+
+      <dialog id="learnDialog" class="learn" aria-labelledby="learnTitle">
+        <div class="learn-head">
+          <span id="learnIcon" class="tile-icon" aria-hidden="true"></span>
+          <h3 id="learnTitle"></h3>
+        </div>
+        <p id="learnText"></p>
+        <div id="learnSources" class="src"></div>
+        <div class="actions">
+          <button type="button" class="btn primary" id="learnAdd">Add this to my letter</button>
+          <button type="button" class="btn" id="learnClose">Close</button>
+        </div>
+      </dialog>
 
       <div class="panel story">
         <label class="block" for="story">Tell them why you care, in your own words <span class="opt">optional, but it helps a lot</span></label>
@@ -132,9 +165,14 @@
         <span class="step-num" aria-hidden="true">3</span>
         <div>
           <h2 id="s3title">Send your letters</h2>
-          <p class="help">Members of Congress don't use regular email. Each one has a message form on their website instead. For each letter below:</p>
+          <p class="help">Members of Congress don't use regular email. Each one has a message form on their website instead. We wrote a letter for each person. Send them one at a time.</p>
         </div>
       </div>
+      <div class="two-col send">
+      <div id="letters" class="letters"></div>
+      <aside class="side">
+      <div class="howto-box">
+      <h3>How to send each letter</h3>
       <ol class="howto">
         <li>Click <b>Copy my letter</b>.</li>
         <li>Click <b>Open their message form</b>. Their website opens in a new tab.</li>
@@ -142,8 +180,9 @@
         <li>Click <b>Submit</b> or <b>Send</b>. That's it.</li>
       </ol>
       <p class="small">You can change any words in your letter before you send it.</p>
-
-      <div id="letters" class="letters"></div>
+      </div>
+      </aside>
+      </div>
 
       <div class="note done">
         <p><strong>Thank you.</strong> Sending these letters really matters. Want to do more? Call their offices using the short script under each letter. It takes a minute, and offices count every call. Then <a href="#passiton">pass this page on</a> to a few people you know.</p>
@@ -155,6 +194,8 @@
       <h2 id="shareTitle">Pass it on</h2>
       <p class="help">One letter matters. A hundred letters from the same town get noticed. Send this page to friends and neighbors, or share it with your church, PTA, book club, or any group you're part of.</p>
 
+      <div class="two-col share">
+      <div>
       <div class="share-buttons">
         <a class="btn" id="shareText" href="#">Text it to a friend</a>
         <a class="btn" id="shareEmail" href="#">Email it</a>
@@ -162,6 +203,7 @@
         <button type="button" class="btn" id="shareCopyLink">Copy the link</button>
       </div>
       <span id="shareStatus" class="status" role="status" aria-live="polite"></span>
+      </div>
 
       <div class="panel blurb">
         <label for="shareBlurb">For a church bulletin, newsletter, or group chat, copy and paste this:</label>
@@ -173,6 +215,7 @@
         </div>
         <p class="small">The flyer is one page with a QR code people can scan with their phone camera. It's good for bulletin boards, coffee hours, and community centers.</p>
       </div>
+    </div>
     </section>
 
     <!-- ========== NEWS ========== -->
@@ -186,13 +229,14 @@
   </main>
 
   <footer class="site-footer">
-    <div class="col">
+    <div class="col wide">
       <p>A free tool started by parents, for everyone. It is not run by any government office, political party, or company. We don't save anything you type. We count page visits anonymously, with no cookies and no personal information, so we can tell if word is spreading.</p>
       <p>Member list from <a href="https://github.com/unitedstates/congress-legislators" target="_blank" rel="noopener">congress-legislators</a>. Address lookup by the <a href="https://geocoding.geo.census.gov/geocoder/" target="_blank" rel="noopener">U.S. Census Bureau</a>. You can always double-check your members at <a href="https://www.senate.gov/senators/senators-contact.htm" target="_blank" rel="noopener">senate.gov</a> and <a href="https://www.house.gov/representatives/find-your-representative" target="_blank" rel="noopener">house.gov</a>.</p>
     </div>
   </footer>
 
   <script src="concerns.js"></script>
+  <script src="icons.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

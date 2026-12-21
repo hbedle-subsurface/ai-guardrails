@@ -26,7 +26,7 @@ window.SITE = {
   // GoatCounter visit counter. Put your GoatCounter "site code" here.
   // If your dashboard is https://maryj.goatcounter.com, the code is "maryj".
   // Leave it as "" to turn counting off.
-  goatcounter: "",
+  goatcounter: "hbedle",
 
   // The message people copy into texts, emails, church bulletins, and group chats.
   // The page's web address is added to the end automatically.
