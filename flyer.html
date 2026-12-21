@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flyer: Write to Congress about AI safety</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    @page { size: letter; margin: 0.6in; }
+    body { background: #fff; font-size: 21px; }
+    .flyer { max-width: 7.2in; margin: 40px auto; padding: 0 24px; }
+    .flyer .dear { font-family: var(--serif); font-style: italic; color: var(--ink); font-size: 22px; margin: 0 0 6px; }
+    .flyer h1 { font-family: var(--serif); color: var(--ink); font-weight: 600; font-size: 46px; line-height: 1.15; margin: 0 0 22px; }
+    .flyer p { margin: 0 0 14px; }
+    .scan { display: flex; gap: 28px; align-items: center; margin: 30px 0; padding: 22px; border: 2px solid var(--ink); border-radius: 8px; }
+    .scan svg { flex: none; }
+    .scan p { margin: 0 0 10px; }
+    .url { font-weight: 600; font-size: 19px; word-break: break-all; color: var(--ink); }
+    .foot { font-size: 16px; color: var(--text-2); margin-top: 26px; }
+    .noprint { margin-top: 28px; }
+    @media print { .noprint { display: none; } .flyer { margin: 0 auto; padding: 0; } }
+  </style>
+</head>
+<body>
+  <main class="flyer">
+    <p class="dear">Dear neighbor,</p>
+    <h1>Worried about AI? Tell Congress in 5 minutes.</h1>
+    <p>A group of parents made a free, simple page that helps you write to your two U.S. senators and your U.S. representative about AI safety: kids and chatbots, data centers and electric bills, jobs, scams, and more.</p>
+    <p>You don't need to know anything about technology or politics. The page finds your members of Congress and helps you write the letter.</p>
+    <div class="scan">
+      <div id="qr"></div>
+      <div>
+        <p><strong>Point your phone's camera at this square</strong> and tap the link that pops up.</p>
+        <p>Or type this into your web browser:</p>
+        <p class="url" id="url"></p>
+      </div>
+    </div>
+    <p class="foot">Free. Not tied to any political party. Nothing you type is saved.</p>
+    <p class="noprint"><button type="button" class="btn primary" onclick="window.print()">Print this flyer</button></p>
+  </main>
+  <script src="qr.js"></script>
+  <script>
+    (function () {
+      // The site's address: the folder this flyer lives in.
+      var site = location.href.split("#")[0].split("?")[0].replace(/flyer\.html$/, "");
+      document.getElementById("url").textContent = site.replace(/^https?:\/\//, "");
+      if (window.makeQRSvg) document.getElementById("qr").innerHTML = window.makeQRSvg(site, 250);
+      if (/[?&]print=1/.test(location.search)) {
+        var go = function () { setTimeout(function () { window.print(); }, 150); };
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(go); else window.addEventListener("load", go);
+      }
+    })();
+  </script>
+</body>
+</html>

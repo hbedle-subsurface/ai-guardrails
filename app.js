@@ -238,7 +238,7 @@
     $("asOf").textContent = (window.SITE && window.SITE.asOf) || "";
     var ul = $("newsList");
     (window.NEWS || []).forEach(function (n) {
-      var link = safeUrl(n.url) ? el("a", { href: n.url, target: "_blank", rel: "noopener", text: "Source ↗" }) : null;
+      var link = safeUrl(n.url) ? el("a", { href: n.url, target: "_blank", rel: "noopener", text: "Source" }) : null;
       ul.appendChild(el("li", null, [
         el("div", { class: "d", text: n.date }),
         el("div", null, [n.text + " ", link])
@@ -259,7 +259,7 @@
       ]);
       var src = el("div", { class: "src" });
       (c.sources || []).forEach(function (s) {
-        if (safeUrl(s.url)) src.appendChild(el("a", { href: s.url, target: "_blank", rel: "noopener", text: s.label + " ↗" }));
+        if (safeUrl(s.url)) src.appendChild(el("a", { href: s.url, target: "_blank", rel: "noopener", text: s.label + "" }));
       });
       var det = el("details", null, [
         el("summary", { text: "Learn more" }),
@@ -310,7 +310,7 @@
     opts = opts || {};
     var links = el("div", { class: "links" });
     var form = safeUrl(m.contactForm) || safeUrl(m.url);
-    if (form) links.appendChild(el("a", { href: form, target: "_blank", rel: "noopener", text: "Message form ↗" }));
+    if (form) links.appendChild(el("a", { href: form, target: "_blank", rel: "noopener", text: "Message form" }));
     if (m.phone) links.appendChild(el("a", { href: "tel:" + m.phone.replace(/[^\d+]/g, ""), text: "Call " + m.phone }));
 
     var include = el("input", { type: "checkbox", id: "inc_" + m.id });
@@ -323,7 +323,7 @@
       links
     ];
     if (opts.note) children.push(el("p", { class: "meta small", text: opts.note }));
-    children.push(el("label", { class: "small", style: "flex-direction:row;align-items:center;gap:10px;margin-top:12px;font-weight:600;font-size:16px" }, [include, "Send a letter to this person"]));
+    children.push(el("label", { class: "include" }, [include, "Send a letter"]));
     return el("div", { class: "member" }, children);
   }
 
@@ -383,7 +383,7 @@
     }
 
     if (now < nc) {
-      cards.appendChild(el("div", { class: "member missing", style: "grid-column:1/-1" }, [
+      cards.appendChild(el("div", { class: "member notice" }, [
         el("p", { class: "role", text: "Good to know" }),
         el("p", { class: "meta", text: "A new Congress starts on January 3, 2027. If one of these people is leaving office, come back after January 3. This page will then show your new members, and you can write to them too." })
       ]));
@@ -446,6 +446,7 @@
       if (!geo) setStatus("lookupStatus", "We found your senators. We couldn't find your exact address, so please pick your representative from the list.", "err");
       else if (!app.rep) setStatus("lookupStatus", "We found your senators. Please pick your representative from the list.", "err");
       else setStatus("lookupStatus", "Found them! Now go to Step 2 below.", "ok");
+      track("found-members", "Found their members of Congress");
     }).catch(function () {
       // members failed to load — message already shown
     }).then(function () { btn.disabled = false; });
@@ -500,18 +501,21 @@
       var L = buildLetter({ member: m, sender: app.sender, concerns: concerns, story: story });
       out.appendChild(letterCard(m, L));
     });
+    track("letters-written", "Wrote letters (" + rec.length + ")");
+    concerns.forEach(function (c) { track("issue-" + c.id, "Issue: " + c.title); });
     $("step3").hidden = false;
     $("step3").scrollIntoView();
   }
 
   function letterCard(m, L) {
-    var ta = el("textarea", { "aria-label": "Letter to " + m.fullName });
+    var ta = el("textarea", { class: "sheet-input", "aria-label": "Letter to " + m.fullName });
     ta.value = L.body;
     var subj = el("input", { value: L.subject, "aria-label": "Subject line" });
     var status = el("span", { class: "status", role: "status", "aria-live": "polite" });
 
     var copyBtn = el("button", { type: "button", class: "btn primary", text: "1. Copy my letter" });
     copyBtn.addEventListener("click", function () {
+      track("letter-copied", "Copied a letter");
       copyText(ta.value).then(function () {
         status.textContent = "Copied! Now click the next button."; status.className = "status ok";
       }, function () {
@@ -521,9 +525,10 @@
 
     var form = safeUrl(m.contactForm) || safeUrl(m.url);
     var openBtn = form
-      ? el("a", { class: "btn", href: form, target: "_blank", rel: "noopener", text: "2. Open their message form ↗" })
+      ? el("a", { class: "btn", href: form, target: "_blank", rel: "noopener", text: "2. Open their message form" })
       : el("span", { class: "small", text: "We don't have their message form. You can find it at senate.gov or house.gov." });
 
+    if (form) openBtn.addEventListener("click", function () { track("form-opened-" + m.type, "Opened a " + (m.type === "sen" ? "senator's" : "representative's") + " message form"); });
     var dl = el("button", { type: "button", class: "btn", text: "Save a copy" });
     dl.addEventListener("click", function () {
       var blob = new Blob(["Subject: " + subj.value + "\n\n" + ta.value], { type: "text/plain" });
@@ -532,7 +537,7 @@
     });
 
     var pr = el("button", { type: "button", class: "btn", text: "Print it to mail" });
-    pr.addEventListener("click", function () { printLetter(m, ta.value); });
+    pr.addEventListener("click", function () { track("letter-printed", "Printed a letter"); printLetter(m, ta.value); });
 
     var callKids = [el("p", null, [el("strong", { text: "Prefer to call? " }), m.phone ? "Call " + m.phone + " and say:" : "Call their office and say:"]),
       el("p", { class: "script", text: "\u201cHi, my name is " + (app.sender ? app.sender.name : "___") + ", and I live in " + (app.sender ? app.sender.zip : "___") + ". I'm calling to ask " + titleFor(m) + " " + m.last + " to support strong safety rules for AI. Thank you.\u201d" })];
@@ -542,7 +547,7 @@
     return el("div", { class: "letter" }, [
       el("div", { class: "letter-head" }, [
         el("h3", { text: "Letter to " + titleFor(m) + " " + m.fullName }),
-        el("span", { class: "small muted", text: roleLabel(m) })
+        el("p", { class: "small", text: roleLabel(m) })
       ]),
       el("label", { class: "subject" }, ["Subject line (if their form asks for one)", subj]),
       ta,
@@ -564,6 +569,66 @@
   }
 
   // ---------------------------------------------------------------
+  // Visit counter (GoatCounter) — anonymous, no cookies
+  // ---------------------------------------------------------------
+  function loadCounter() {
+    var code = ((window.SITE && window.SITE.goatcounter) || "").trim().replace(/^https?:\/\//, "").replace(/\.goatcounter\.com.*$/, "");
+    if (!code || !/^[a-z0-9-]+$/i.test(code)) return;
+    var sc = document.createElement("script");
+    sc.async = true;
+    sc.src = "https://gc.zgo.at/count.js";
+    sc.setAttribute("data-goatcounter", "https://" + code + ".goatcounter.com/count");
+    document.body.appendChild(sc);
+  }
+  /** Count a step people take (shows up under "Events" in GoatCounter). */
+  function track(name, title) {
+    try {
+      if (window.goatcounter && window.goatcounter.count) {
+        window.goatcounter.count({ path: name, title: title || name, event: true });
+      }
+    } catch (e) { /* counting must never break the page */ }
+  }
+
+  // ---------------------------------------------------------------
+  // Sharing
+  // ---------------------------------------------------------------
+  function pageUrl() { return location.href.split("#")[0].split("?")[0].replace(/index\.html$/, ""); }
+  function shareMessage() {
+    var msg = (window.SITE && window.SITE.shareMessage) || "Write to Congress about AI safety. It takes about 5 minutes:";
+    return msg + " " + pageUrl();
+  }
+  function setupSharing() {
+    var msg = shareMessage(), url = pageUrl();
+    var isApple = /iPhone|iPad|Macintosh/.test(navigator.userAgent);
+    $("shareBlurb").value = msg;
+    $("shareText").href = "sms:" + (isApple ? "&" : "?") + "body=" + encodeURIComponent(msg);
+    $("shareEmail").href = "mailto:?subject=" + encodeURIComponent("Have 5 minutes? Write to Congress about AI safety") +
+      "&body=" + encodeURIComponent("Hi,\n\n" + msg + "\n\nI just did it and it was easy. Thought you might want to as well.\n");
+    $("shareFacebook").href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url);
+    $("shareText").addEventListener("click", function () { track("share-text", "Shared by text"); });
+    $("shareEmail").addEventListener("click", function () { track("share-email", "Shared by email"); });
+    $("shareFacebook").addEventListener("click", function () { track("share-facebook", "Shared on Facebook"); });
+    $("shareCopyLink").addEventListener("click", function () {
+      track("share-copy-link", "Copied the link");
+      if (navigator.share && /Mobi|Android|iPhone|iPad/.test(navigator.userAgent)) {
+        navigator.share({ title: document.title, text: (window.SITE && window.SITE.shareMessage) || "", url: url }).catch(function () {});
+        return;
+      }
+      copyText(url).then(function () { setStatus("shareStatus", "Link copied. Paste it anywhere.", "ok"); });
+    });
+    $("copyBlurb").addEventListener("click", function () {
+      track("share-copy-message", "Copied the bulletin message");
+      copyText($("shareBlurb").value).then(function () { setStatus("blurbStatus", "Copied. Paste it into your bulletin, newsletter, or group chat.", "ok"); },
+        function () { $("shareBlurb").select(); setStatus("blurbStatus", "The message is highlighted. Press Ctrl+C (or Cmd+C on a Mac) to copy it.", "err"); });
+    });
+    $("printFlyer").addEventListener("click", function () { track("print-flyer", "Printed a flyer"); printFlyer(); });
+  }
+  function printFlyer() {
+    var w = window.open("flyer.html?print=1", "_blank");
+    if (!w) location.href = "flyer.html";
+  }
+
+  // ---------------------------------------------------------------
   // Init
   // ---------------------------------------------------------------
   function init() {
@@ -582,11 +647,8 @@
         ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length);
       });
     });
-    $("shareBtn").addEventListener("click", function () {
-      var data = { title: document.title, text: "I just wrote to Congress about AI safety. It took 5 minutes. You can too:", url: location.href.split("#")[0] };
-      if (navigator.share) { navigator.share(data).catch(function () {}); return; }
-      copyText(data.text + " " + data.url).then(function () { setStatus("shareStatus", "Link copied! Paste it into a text, email, or Facebook post.", "ok"); });
-    });
+    setupSharing();
+    loadCounter();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();

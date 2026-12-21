@@ -13,7 +13,7 @@ It has no server, no build step, and no API keys, so it runs on free GitHub Page
 ## Publish it on GitHub Pages (about 5 minutes)
 
 1. Sign in at github.com, then click **New repository**. Name it something like `ai-guardrails-letters` and make it **Public**.
-2. On the new repo page, click **"uploading an existing file"**. Drag in all the files from this folder: `index.html`, `styles.css`, `app.js`, `concerns.js`, `README.md`, `.nojekyll`. Then click **Commit changes**.
+2. On the new repo page, click **"uploading an existing file"**. Drag in everything from this folder, including the `fonts` folder: `index.html`, `styles.css`, `app.js`, `concerns.js`, `README.md`, `.nojekyll`, `flyer.html`, `qr.js`, `fonts/`. Then click **Commit changes**.
 3. Go to **Settings → Pages**. Under "Build and deployment", set **Source: Deploy from a branch**, then **Branch: `main` / `(root)`**, and click **Save**.
 4. After a minute or two the site is live at `https://YOUR-USERNAME.github.io/ai-guardrails-letters/`.
 
@@ -44,12 +44,36 @@ To use a custom domain such as `writecongressai.org`, add it under **Settings �
 - **Header and "Why we built this":** open `index.html` and look for the `HEADER` and `WHY WE BUILT THIS` sections near the top. Change the words to fit your group. For example, sign it with your group's name or your first names and your town.
 - **Keep it simple:** everything on the site is written at about a 6th–8th grade reading level. If you add text, use short sentences and everyday words.
 
+## Turn on your GoatCounter visit counter
+
+1. Open `concerns.js` on GitHub and click the ✏️ pencil.
+2. Near the top, find `goatcounter: ""` and put your GoatCounter site code between the quotes. If your dashboard is at `https://maryj.goatcounter.com`, the line becomes `goatcounter: "maryj",`.
+3. Click **Commit changes**. Visits start showing up in your GoatCounter dashboard within a minute.
+
+GoatCounter doesn't use cookies or collect personal information. The page footer tells visitors that you count visits anonymously.
+
+Besides page visits, the site also counts the key steps people take. These show up as **events** in your dashboard, so you can see how many people actually acted, not just visited:
+
+| Event | What it means |
+|---|---|
+| `found-members` | Someone entered their address and found their members of Congress |
+| `letters-written` | Someone wrote their letters (title shows how many) |
+| `issue-kids`, `issue-datacenters`, … | Which issues people chose |
+| `letter-copied` | Someone copied a letter to send it |
+| `form-opened-sen` / `form-opened-rep` | Someone opened a senator's or representative's message form, which is the best sign a letter was sent |
+| `letter-printed` | Someone printed a letter to mail |
+| `share-text`, `share-email`, `share-facebook`, `share-copy-link`, `share-copy-message` | How people are passing it on |
+| `print-flyer` | Someone printed a flyer |
+
+Only the step is counted, never what anyone typed: no names, addresses, or letter text.
+
 ## Keeping the content current
 
 All issue text and news lives in **`concerns.js`**, which is plain text you can edit right on github.com (click the file, then the ✏️ pencil):
 
 - `SITE.asOf`: the "Updated …" date.
 - `NEWS`: the timeline under "What's happening now".
+- `SITE.shareMessage`: the message people copy for texts, emails, church bulletins, and group chats.
 - `CONCERNS`: each issue's title, "what's happening" text, source links, and the paragraph it adds to the letter. To add an issue, copy an existing `{ ... },` block and change it. Give it a new `id`.
 
 Commit the change and the live site updates within a minute or two.
@@ -62,4 +86,7 @@ styles.css   look and feel
 app.js       lookup + letter logic (no dependencies)
 concerns.js  ← the content you'll edit
 .nojekyll    tells GitHub Pages to serve files as-is
+flyer.html   printable one-page flyer with a QR code
+qr.js        makes the QR code (MIT license, Kazuhiko Arase)
+fonts/       Lora + Fira Sans (free, open license), hosted with the site
 ```

@@ -4,143 +4,181 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Parents for AI Safety: Write to Congress</title>
-  <meta name="description" content="We're parents worried about AI and our kids' future. Write to your senators and representative in about 5 minutes. Free, simple, no experience needed.">
-  <meta property="og:title" content="We're parents. We're worried about AI. Congress needs to hear from us.">
+  <meta name="description" content="Started by parents worried about AI and our kids' future, for anyone who cares. Write to your senators and representative in about 5 minutes. Free, simple, no experience needed.">
+  <meta property="og:title" content="Dear Congress: We're parents, and we're worried about AI.">
   <meta property="og:description" content="Write to your senators and representative about AI safety in about 5 minutes. Free and simple.">
+  <meta name="theme-color" content="#E6EAF0">
+  <link rel="preload" href="fonts/Lora-Variable.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a class="skip" href="#step1">Skip to the letter form</a>
 
-  <!-- ========== HEADER ========== -->
-  <header class="hero">
-    <div class="wrap">
-      <p class="eyebrow">From parents, for every family</p>
-      <h1>We're parents.<br>We're worried about AI.<br><span class="hl">Congress needs to hear from us.</span></h1>
-      <p class="lede">Write to your two U.S. senators and your U.S. representative in about <strong>5 minutes</strong>. It's free. You don't need to know anything about technology or politics. We'll help you every step of the way.</p>
-      <a class="btn big hero-btn" href="#step1">Start my letter →</a>
-      <ul class="promises" aria-label="Our promises">
-        <li>✓ Free</li>
-        <li>✓ About 5 minutes</li>
-        <li>✓ We don't save your information</li>
-        <li>✓ Not tied to any political party</li>
-      </ul>
+  <header class="topbar">
+    <div class="col">
+      <p class="wordmark">Parents for AI Safety</p>
     </div>
   </header>
 
-  <main class="wrap">
+  <!-- ========== HEADER: our letter to Congress (also "why we built this") ========== -->
+  <section class="opening" aria-labelledby="openTitle">
+    <article class="sheet hero-sheet">
+      <p class="salutation">Dear Congress,</p>
+      <h1 id="openTitle">We're parents. We're worried about AI. And you need to hear from us.</h1>
+      <div class="hero-body">
+        <p>We're moms and dads, not lobbyists or tech experts. We watched AI show up in our kids' phones, their schools, and even our electric bills, faster than anyone made rules for it.</p>
+        <p>We don't think AI is all bad. But just like cars needed seat belts, AI needs safety rules. Right now there is no national law that sets them.</p>
+        <p>So we built this page to help every family tell you that, in their own words.</p>
+      </div>
+      <p class="signoff">Sincerely,<br><span>Parents who care about our kids' future</span></p>
+    </article>
 
-    <!-- ========== WHY WE BUILT THIS ========== -->
-    <section class="card why" aria-labelledby="whyTitle">
-      <h2 id="whyTitle">Why we built this</h2>
-      <p>We're moms and dads. We're not lobbyists and we're not tech experts.</p>
-      <p>We watched AI show up in our kids' phones, their schools, and even our electric bills, faster than anyone made rules for it. We don't think AI is all bad. But like cars needed seat belts, AI needs safety rules. Right now there is <strong>no national law</strong> that sets them.</p>
-      <p>Members of Congress pay attention when the people who vote for them write in. A real letter from a real parent, grandparent, or neighbor counts. So we built this free tool to make it easy.</p>
-      <p class="sig">— A group of parents who care about our kids' future</p>
-    </section>
+    <div class="col cta-row">
+      <p class="cta-lead">You don't have to be a parent to care about this. Grandparents, teachers, neighbors, church members, anyone who's worried about where AI is headed: add your voice. It takes about 5 minutes, and you don't need to know anything about technology or politics.</p>
+      <a class="btn primary big" href="#step1">Start my letter</a>
+      <p class="fineprint">Free. Not tied to any political party. We don't save anything you type.</p>
+      <p class="fineprint">Know someone who'd want to do this? <a href="#passiton">Pass it on to friends, neighbors, or your church or community group.</a></p>
+    </div>
+  </section>
 
-    <div id="staleBanner" class="banner warn" hidden></div>
+  <main class="col">
+
+    <div id="staleBanner" class="note warn" hidden></div>
 
     <!-- ========== STEP 1 ========== -->
-    <section id="step1" class="card step" aria-labelledby="s1title">
-      <div class="step-num" aria-hidden="true">1</div>
-      <div class="step-body">
-        <h2 id="s1title">Step 1: Tell us where you live</h2>
-        <p class="help">We use your address to find the <strong>3 people in Congress who represent you</strong>: 2 senators and 1 representative. We don't save your address.</p>
+    <section id="step1" class="step" aria-labelledby="s1title">
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true">1</span>
+        <div>
+          <h2 id="s1title">Tell us where you live</h2>
+          <p class="help">We use your address to find the 3 people in Congress who represent you: 2 senators and 1 representative. We don't save your address.</p>
+        </div>
+      </div>
 
-        <form id="lookupForm" class="grid" novalidate>
-          <label class="span2">Your name
-            <input id="fullName" autocomplete="name" required placeholder="Example: Mary Johnson">
-          </label>
-          <label class="span2">Your home street address
-            <input id="street" autocomplete="address-line1" required placeholder="Example: 123 Main Street">
-          </label>
-          <label>City or town
-            <input id="city" autocomplete="address-level2" placeholder="Example: Springfield">
-          </label>
-          <label>State
-            <select id="state" autocomplete="address-level1" required>
-              <option value="">Pick your state</option>
-            </select>
-          </label>
-          <label>ZIP code
-            <input id="zip" autocomplete="postal-code" inputmode="numeric" maxlength="10" required placeholder="Example: 12345">
-          </label>
-          <label>Your email <span class="opt">(optional, so they can write back)</span>
-            <input id="email" type="email" autocomplete="email" placeholder="you@example.com">
-          </label>
-          <div class="span2 actions">
-            <button type="submit" class="btn primary big" id="lookupBtn">Find my members of Congress</button>
-            <span id="lookupStatus" class="status" role="status" aria-live="polite"></span>
-          </div>
-        </form>
+      <form id="lookupForm" class="panel grid" novalidate>
+        <label class="span2">Your name
+          <input id="fullName" autocomplete="name" required placeholder="Example: Mary Johnson">
+        </label>
+        <label class="span2">Your home street address
+          <input id="street" autocomplete="address-line1" required placeholder="Example: 123 Main Street">
+        </label>
+        <label>City or town
+          <input id="city" autocomplete="address-level2" placeholder="Example: Springfield">
+        </label>
+        <label>State
+          <select id="state" autocomplete="address-level1" required>
+            <option value="">Pick your state</option>
+          </select>
+        </label>
+        <label>ZIP code
+          <input id="zip" autocomplete="postal-code" inputmode="numeric" maxlength="10" required placeholder="Example: 12345">
+        </label>
+        <label>Your email <span class="opt">optional, so they can write back</span>
+          <input id="email" type="email" autocomplete="email" placeholder="you@example.com">
+        </label>
+        <div class="span2 actions">
+          <button type="submit" class="btn primary" id="lookupBtn">Find my members of Congress</button>
+          <span id="lookupStatus" class="status" role="status" aria-live="polite"></span>
+        </div>
+      </form>
 
-        <div id="members" class="members" hidden>
-          <h3>These are the people who represent you in Congress</h3>
-          <div id="memberCards" class="member-grid"></div>
-          <div id="repPicker" class="rep-picker" hidden>
-            <label for="repSelect">Is your representative wrong or missing? Pick the right one from this list:</label>
-            <select id="repSelect"></select>
-            <p class="small">Not sure? The <a href="https://www.house.gov/representatives/find-your-representative" target="_blank" rel="noopener">official House website can look it up by ZIP code</a>.</p>
-          </div>
+      <div id="members" class="members" hidden>
+        <h3>These are the people who represent you</h3>
+        <div id="memberCards" class="member-list"></div>
+        <div id="repPicker" class="rep-picker" hidden>
+          <label for="repSelect">Is your representative wrong or missing? Pick the right one:</label>
+          <select id="repSelect"></select>
+          <p class="small">Not sure? The <a href="https://www.house.gov/representatives/find-your-representative" target="_blank" rel="noopener">official House website can look it up by ZIP code</a>.</p>
         </div>
       </div>
     </section>
 
     <!-- ========== STEP 2 ========== -->
-    <section id="step2" class="card step" aria-labelledby="s2title">
-      <div class="step-num" aria-hidden="true">2</div>
-      <div class="step-body">
-        <h2 id="s2title">Step 2: What worries you most about AI?</h2>
-        <p class="help">Check <strong>1, 2, or 3 boxes</strong>. We'll write the letter for you. Want to know more about an issue? Click "Learn more."</p>
-        <div id="concernList" class="concerns"></div>
+    <section id="step2" class="step" aria-labelledby="s2title">
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true">2</span>
+        <div>
+          <h2 id="s2title">What worries you most about AI?</h2>
+          <p class="help">Check 1, 2, or 3 boxes and we'll write the letter for you. Click "Learn more" on any of them to read what's going on.</p>
+        </div>
+      </div>
 
-        <label class="block" for="story">Tell them why you care, in your own words <span class="opt">(optional, but it helps a lot)</span></label>
-        <p class="small" id="storyHelp">One or two sentences is plenty. Offices remember real stories from real people. Click a button below to get started, or type your own:</p>
+      <div id="concernList" class="panel concerns"></div>
+
+      <div class="panel story">
+        <label class="block" for="story">Tell them why you care, in your own words <span class="opt">optional, but it helps a lot</span></label>
+        <p class="small" id="storyHelp">One or two sentences is plenty. Offices remember real stories from real people. Tap a starter or type your own.</p>
         <div class="starters" id="starters">
           <button type="button" class="chip" data-text="I'm a parent, and I worry about ">I'm a parent…</button>
           <button type="button" class="chip" data-text="I'm a grandparent, and I worry about ">I'm a grandparent…</button>
+          <button type="button" class="chip" data-text="I'm a teacher, and I see ">I'm a teacher…</button>
           <button type="button" class="chip" data-text="I work as a ________, and I'm worried that ">I'm a worker…</button>
+          <button type="button" class="chip" data-text="People in my church and community are worried about ">My church or community…</button>
           <button type="button" class="chip" data-text="My electric bill has gone up, and ">My electric bill…</button>
           <button type="button" class="chip" data-text="A data center is being planned near my home, and ">A data center near me…</button>
         </div>
         <textarea id="story" rows="4" aria-describedby="storyHelp" placeholder="Example: I'm a grandmother of four. My grandkids are on their phones all day, and I worry about what these AI apps are telling them."></textarea>
+      </div>
 
-        <div class="actions">
-          <button type="button" class="btn primary big" id="buildBtn">Write my letters →</button>
-          <span id="buildStatus" class="status" role="status" aria-live="polite"></span>
-        </div>
+      <div class="actions">
+        <button type="button" class="btn primary" id="buildBtn">Write my letters</button>
+        <span id="buildStatus" class="status" role="status" aria-live="polite"></span>
       </div>
     </section>
 
     <!-- ========== STEP 3 ========== -->
-    <section id="step3" class="card step" aria-labelledby="s3title" hidden>
-      <div class="step-num" aria-hidden="true">3</div>
-      <div class="step-body">
-        <h2 id="s3title">Step 3: Send your letters</h2>
-        <div class="banner info how">
-          <p><strong>Members of Congress don't use regular email addresses.</strong> Instead, each one has a message form on their website. For each letter below:</p>
-          <ol>
-            <li>Click the red <b>"Copy my letter"</b> button.</li>
-            <li>Click <b>"Open their message form."</b> Their website will open in a new tab.</li>
-            <li>Fill in your name and address on their form. Then click in the big message box and <b>paste</b> your letter. (On a computer, right-click and choose <i>Paste</i>, or press Ctrl+V. On a phone, press and hold, then tap <i>Paste</i>.)</li>
-            <li>Click <b>Submit</b> or <b>Send</b>. That's it!</li>
-          </ol>
-          <p>You can change any words in your letter before you send it.</p>
+    <section id="step3" class="step" aria-labelledby="s3title" hidden>
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true">3</span>
+        <div>
+          <h2 id="s3title">Send your letters</h2>
+          <p class="help">Members of Congress don't use regular email. Each one has a message form on their website instead. For each letter below:</p>
         </div>
-        <div id="letters" class="letters"></div>
-        <div class="banner done">
-          <p><strong>Thank you!</strong> Sending these letters really matters. Want to do even more? <b>Call their offices</b> using the short script under each letter. It takes 1 minute, and offices count every call. Then share this page with another parent.</p>
-          <button type="button" class="btn" id="shareBtn">Share this page</button>
-          <span id="shareStatus" class="status" role="status" aria-live="polite"></span>
-        </div>
+      </div>
+      <ol class="howto">
+        <li>Click <b>Copy my letter</b>.</li>
+        <li>Click <b>Open their message form</b>. Their website opens in a new tab.</li>
+        <li>Fill in your name and address on their form. Then click in the message box and <b>paste</b>. On a computer, right-click and choose Paste. On a phone, press and hold, then tap Paste.</li>
+        <li>Click <b>Submit</b> or <b>Send</b>. That's it.</li>
+      </ol>
+      <p class="small">You can change any words in your letter before you send it.</p>
+
+      <div id="letters" class="letters"></div>
+
+      <div class="note done">
+        <p><strong>Thank you.</strong> Sending these letters really matters. Want to do more? Call their offices using the short script under each letter. It takes a minute, and offices count every call. Then <a href="#passiton">pass this page on</a> to a few people you know.</p>
       </div>
     </section>
 
-    <!-- ========== NEWS (for people who want more) ========== -->
-    <section class="card news" aria-labelledby="newsTitle">
+    <!-- ========== PASS IT ON ========== -->
+    <section id="passiton" class="step passiton" aria-labelledby="shareTitle">
+      <h2 id="shareTitle">Pass it on</h2>
+      <p class="help">One letter matters. A hundred letters from the same town get noticed. Send this page to friends and neighbors, or share it with your church, PTA, book club, or any group you're part of.</p>
+
+      <div class="share-buttons">
+        <a class="btn" id="shareText" href="#">Text it to a friend</a>
+        <a class="btn" id="shareEmail" href="#">Email it</a>
+        <a class="btn" id="shareFacebook" href="#" target="_blank" rel="noopener">Post on Facebook</a>
+        <button type="button" class="btn" id="shareCopyLink">Copy the link</button>
+      </div>
+      <span id="shareStatus" class="status" role="status" aria-live="polite"></span>
+
+      <div class="panel blurb">
+        <label for="shareBlurb">For a church bulletin, newsletter, or group chat, copy and paste this:</label>
+        <textarea id="shareBlurb" rows="4" readonly></textarea>
+        <div class="actions">
+          <button type="button" class="btn primary" id="copyBlurb">Copy this message</button>
+          <button type="button" class="btn" id="printFlyer">Print a flyer</button>
+          <span id="blurbStatus" class="status" role="status" aria-live="polite"></span>
+        </div>
+        <p class="small">The flyer is one page with a QR code people can scan with their phone camera. It's good for bulletin boards, coffee hours, and community centers.</p>
+      </div>
+    </section>
+
+    <!-- ========== NEWS ========== -->
+    <section class="news" aria-labelledby="newsTitle">
       <details>
-        <summary><h2 id="newsTitle">What's going on in Congress right now?</h2> <span class="asof">Updated <span id="asOf"></span></span></summary>
+        <summary><span id="newsTitle">What's going on in Congress right now?</span> <span class="asof">Updated <span id="asOf"></span></span></summary>
         <ul id="newsList" class="timeline"></ul>
       </details>
     </section>
@@ -148,9 +186,9 @@
   </main>
 
   <footer class="site-footer">
-    <div class="wrap">
-      <p>This is a free tool made by parents. It is not run by any government office, political party, or company. We don't save anything you type.</p>
-      <p>Member list: <a href="https://github.com/unitedstates/congress-legislators" target="_blank" rel="noopener">congress-legislators</a> (public). Address lookup: <a href="https://geocoding.geo.census.gov/geocoder/" target="_blank" rel="noopener">U.S. Census Bureau</a>. You can always double-check your members at <a href="https://www.senate.gov/senators/senators-contact.htm" target="_blank" rel="noopener">senate.gov</a> and <a href="https://www.house.gov/representatives/find-your-representative" target="_blank" rel="noopener">house.gov</a>.</p>
+    <div class="col">
+      <p>A free tool started by parents, for everyone. It is not run by any government office, political party, or company. We don't save anything you type. We count page visits anonymously, with no cookies and no personal information, so we can tell if word is spreading.</p>
+      <p>Member list from <a href="https://github.com/unitedstates/congress-legislators" target="_blank" rel="noopener">congress-legislators</a>. Address lookup by the <a href="https://geocoding.geo.census.gov/geocoder/" target="_blank" rel="noopener">U.S. Census Bureau</a>. You can always double-check your members at <a href="https://www.senate.gov/senators/senators-contact.htm" target="_blank" rel="noopener">senate.gov</a> and <a href="https://www.house.gov/representatives/find-your-representative" target="_blank" rel="noopener">house.gov</a>.</p>
     </div>
   </footer>
 

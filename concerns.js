@@ -21,7 +21,16 @@
 window.SITE = {
   title: "Parents for AI Safety: Write to Congress",
   asOf: "December 21, 2026",
-  newCongressDate: "2027-01-03"
+  newCongressDate: "2027-01-03",
+
+  // GoatCounter visit counter. Put your GoatCounter "site code" here.
+  // If your dashboard is https://maryj.goatcounter.com, the code is "maryj".
+  // Leave it as "" to turn counting off.
+  goatcounter: "",
+
+  // The message people copy into texts, emails, church bulletins, and group chats.
+  // The page's web address is added to the end automatically.
+  shareMessage: "Worried about AI? Some parents made a free, simple page that helps you write to your U.S. senators and representative about AI safety. It takes about 5 minutes, no experience needed, and it's not tied to any political party."
 };
 
 window.NEWS = [
