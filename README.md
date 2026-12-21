@@ -78,7 +78,7 @@ Only the step is counted, never what anyone typed: no names, addresses, or lette
 
 Browsers save copies of the site's files to load faster. That means your changes might not show up right away. To make sure everyone gets the newest version:
 
-1. In `index.html`, near the top and bottom, find `?v=20261221g` (it appears 4 times). Change it to something new, like `?v=20261221g`, everywhere it appears. Do the same in `flyer.html`.
+1. In `index.html`, near the top and bottom, find `?v=20261221i` (it appears 4 times). Change it to something new, like `?v=20261221i`, everywhere it appears. Do the same in `flyer.html`.
 2. On your own computer, press **Ctrl+Shift+R** (Windows) or **Cmd+Shift+R** (Mac) to reload the page fresh.
 
 ## Fixing a member's message-form link

@@ -594,10 +594,10 @@
     // the four steps
     var link = contactLink(m);
     var s1status = el("span", { class: "status", role: "status", "aria-live": "polite" });
-    var copyBtn = el("button", { type: "button", class: "btn primary", text: "Copy my letter" });
+    var copyBtn = el("button", { type: "button", class: "btn primary", text: "Copy letter" });
     copyBtn.addEventListener("click", function () {
       track("letter-copied", "Copied a letter");
-      copyText(ta.value).then(function () { s1status.textContent = "Copied! Now do step 2."; s1status.className = "status ok"; },
+      copyText(ta.value).then(function () { s1status.textContent = "Letter copied. Click in their message box and paste it."; s1status.className = "status ok"; },
         function () { ta.focus(); ta.select(); s1status.textContent = "Your letter is highlighted. Press Ctrl+C (or Cmd+C on a Mac) to copy it."; s1status.className = "status err"; });
     });
 
@@ -621,28 +621,13 @@
         el("a", { href: m.type === "sen" ? "https://www.senate.gov/senators/senators-contact.htm" : "https://www.house.gov/representatives", target: "_blank", rel: "noopener", text: m.type === "sen" ? "senate.gov" : "house.gov" }), "."]));
     }
 
-    var s = app.sender, parts = s.name.trim().split(/\s+/);
-    var rows = [
-      ["First name", parts.length > 1 ? parts.slice(0, -1).join(" ") : parts[0] || ""], ["Last name", parts.length > 1 ? parts[parts.length - 1] : ""],
-      ["Street address", s.street], ["City", s.city], ["State", stateName(s.state)], ["ZIP code", s.zip],
-      ["Email", s.email], ["Subject", it.subject]
-    ].filter(function (r) { return r[1]; });
-    var table = el("dl", { class: "fields" });
-    rows.forEach(function (r) {
-      var b = el("button", { type: "button", class: "copy-mini", text: "Copy", "aria-label": "Copy " + r[0] });
-      b.addEventListener("click", function () {
-        var val = r[0] === "Subject" ? subj.value : r[1];
-        copyText(val).then(function () { b.textContent = "Copied"; b.classList.add("done"); setTimeout(function () { b.textContent = "Copy"; b.classList.remove("done"); }, 1800); });
-      });
-      table.appendChild(el("div", { class: "field" }, [el("dt", { text: r[0] }), el("dd", { text: r[1] }), b]));
+    var s = app.sender;
+    var subjStatus = el("span", { class: "status", role: "status", "aria-live": "polite" });
+    var copySubj = el("button", { type: "button", class: "btn", text: "Copy subject" });
+    copySubj.addEventListener("click", function () {
+      copyText(subj.value).then(function () { subjStatus.textContent = "Subject copied. Paste it into their Subject box."; subjStatus.className = "status ok"; },
+        function () { subj.focus(); subj.select(); subjStatus.textContent = "The subject is highlighted. Press Ctrl+C (or Cmd+C on a Mac) to copy it."; subjStatus.className = "status err"; });
     });
-    var tips = el("ul", { class: "form-tips" }, [
-      el("li", null, [el("strong", { text: "Title or prefix: " }), "pick Mr., Mrs., Ms., or whatever you like."]),
-      el("li", null, [el("strong", { text: "Topic or issue: " }), "choose Technology, Science, Energy, or Other."]),
-      el("li", null, [el("strong", { text: "Want a response? " }), "choose Yes."]),
-      el("li", null, [el("strong", { text: "Message box: " }), "click inside it and paste your letter. On a computer, right-click and choose Paste, or press Ctrl+V. On a phone, press and hold, then tap Paste."]),
-      el("li", null, [el("strong", { text: "\u201cI'm not a robot\u201d box: " }), "just check it."])
-    ]);
 
     var last = items.every(function (x, k) { return x.sent || k === i; });
     var sentBtn = el("button", { type: "button", class: "btn primary", text: it.sent ? "Already sent. Go to the next letter" : last ? "I sent it. I'm all done!" : "I sent it. Next letter" });
@@ -672,9 +657,15 @@
     ]);
 
     var steps = el("ol", { class: "send-steps" }, [
-      el("li", null, [el("h4", { text: "Copy your letter" }), copyBtn, s1status]),
       el("li", null, step2),
-      el("li", null, [el("h4", { text: "Fill in their form" }), el("p", { class: "tip", text: "Tap Copy next to anything their form asks for, then paste it in." }), table, tips]),
+      el("li", null, [el("h4", { text: "Fill in your name and address" }),
+        el("p", { class: "tip", text: "Type them into their form. If it asks for a topic, choose Technology or Other. If it asks whether you want a response, choose Yes. If there's an \u201cI'm not a robot\u201d box, check it." })]),
+      el("li", null, [el("h4", { text: "Copy and paste your subject and letter" }),
+        el("p", { class: "tip", text: "Copy one, paste it into their form, then come back for the other. To paste on a computer, right-click and choose Paste, or press Ctrl+V. On a phone, press and hold, then tap Paste." }),
+        el("div", { class: "copy-pair" }, [
+          el("div", null, [copySubj, subjStatus]),
+          el("div", null, [copyBtn, s1status])
+        ])]),
       el("li", null, [el("h4", { text: "Send it, then come back" }), el("p", { class: "tip", text: "Click Submit or Send on their form. Then come back to this tab and tap the button below." }), sentBtn])
     ]);
     var stepsCol = el("aside", { class: "send-panel", "aria-label": "How to send this letter" }, [
