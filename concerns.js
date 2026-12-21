@@ -30,7 +30,7 @@ window.SITE = {
 
   // The message people copy into texts, emails, church bulletins, and group chats.
   // The page's web address is added to the end automatically.
-  shareMessage: "Worried about AI? Some parents made a free, simple page that helps you write to your U.S. senators and representative about AI safety. It takes about 5 minutes, no experience needed, and it's not tied to any political party."
+  shareMessage: "Worried about AI data centers raising electric bills, or about AI and our kids? Some parents made a free, simple page that helps you write to your U.S. senators and representative about it. It takes about 5 minutes, no experience needed, and it's not tied to any political party."
 };
 
 window.NEWS = [
@@ -68,6 +68,17 @@ window.NEWS = [
 
 window.CONCERNS = [
   {
+    id: "datacenters",
+    title: "AI data centers raising our electric bills and using our water",
+    summary: "Huge buildings full of computers are going up near homes, and families are paying for them.",
+    now: "AI runs in giant buildings called data centers. They use huge amounts of electricity and water. In many places, families worry their power bills are going up because of them. People in both parties have pushed back, and more than 100 projects were stopped or delayed in the first half of 2026. In December, Sen. Josh Hawley (R-Missouri) proposed pausing new AI data centers for a year unless they pay their own power costs and get input from the community.",
+    sources: [
+      { label: "Hawley's data center pause bill", url: "https://www.newstribune.com/news/2026/dec/11/hawley-proposes-nationwide-data-center-moratorium/" },
+      { label: "Projects stopped by local opposition", url: "https://news.bgov.com/bloomberg-government-news/gop-senator-hawley-presses-for-moratorium-on-ai-data-centers" }
+    ],
+    letter: "I am worried about the giant AI data centers being built across the country, and about who pays for them. Families should not get higher electric or water bills so that tech companies can grow. Please make AI data centers pay the full cost of the power and water they use. Make them tell the public how much they use and what tax breaks they get. And give local towns a real say before one is built. The same companies building these data centers are building powerful AI with no national safety rules at all, and that needs to change too."
+  },
+  {
     id: "kids",
     title: "Keep kids safe from AI chatbots",
     summary: "Some AI apps act like a \"friend\" to children, and some have hurt kids.",
@@ -77,17 +88,6 @@ window.CONCERNS = [
       { label: "House version of the bill", url: "https://blakemoore.house.gov/media/press-releases/congressman-blake-moore-introduces-bipartisan-bill-protecting-children-from-ai-companion-chatbots" }
     ],
     letter: "I am worried about children using AI chatbots that act like a friend and are built to keep them hooked. Parents have told Congress that chatbots encouraged their kids to hurt themselves. Please pass strong protections for children. Chatbots should always say they are not human, should never show sexual content to kids or encourage self-harm, and companies should be held responsible when their products hurt children."
-  },
-  {
-    id: "datacenters",
-    title: "AI data centers raising our electric bills and using our water",
-    summary: "Huge new buildings full of computers are popping up near homes.",
-    now: "AI runs in giant buildings called data centers. They use huge amounts of electricity and water. In many places, families worry their power bills are going up because of them. People in both parties have pushed back, and more than 100 projects were stopped or delayed in the first half of 2026. In December, Sen. Josh Hawley (R-Missouri) proposed pausing new AI data centers for a year unless they pay their own power costs and get input from the community.",
-    sources: [
-      { label: "Hawley's data center pause bill", url: "https://www.newstribune.com/news/2026/dec/11/hawley-proposes-nationwide-data-center-moratorium/" },
-      { label: "Projects stopped by local opposition", url: "https://news.bgov.com/bloomberg-government-news/gop-senator-hawley-presses-for-moratorium-on-ai-data-centers" }
-    ],
-    letter: "I am worried about the giant AI data centers being built across the country, and about who pays for them. Families should not get higher electric or water bills so that tech companies can grow. Please make AI data centers pay the full cost of the power and water they use. Make them tell the public how much they use and what tax breaks they get. And give local towns a real say before one is built."
   },
   {
     id: "safety",
@@ -160,5 +160,51 @@ window.CONCERNS = [
       { label: "Washington Post: plans for 2027", url: "https://www.washingtonpost.com/politics/2026/12/16/house-democrats-unveil-an-ai-bill-rights/" }
     ],
     letter: "Congress has talked about AI for years but still hasn't passed real safety rules. I'm asking you to make this a priority in the first months of the new Congress and to work with both parties to get it done. Please listen to parents, workers, and local communities, not just tech company executives."
+  }
+];
+
+/*
+ * LEADERS: "Even the people building AI say it needs rules."
+ * Keep each line short, in plain words, and true to what the person said.
+ * Always link to a news story so readers can check it.
+ */
+window.LEADERS = [
+  {
+    name: "Dario Amodei",
+    role: "CEO of Anthropic",
+    when: "June and December 2026",
+    said: "Said the government should have the power to block new AI that poses serious risks, and called for required outside safety testing. In December he called for a government \"speed limit\" on AI and admitted even its builders don't fully understand how it works.",
+    sources: [
+      { label: "Axios", url: "https://axios.com/2026/06/10/anthropic-ceo-government-block-dangerous-ai" },
+      { label: "60 Minutes interview", url: "https://freepressjournal.in/tech/we-dont-know-how-they-work-anthropic-ceo-dario-amodei-calls-for-government-set-ai-speed-limit" }
+    ]
+  },
+  {
+    name: "Demis Hassabis",
+    role: "CEO of Google DeepMind",
+    when: "July 2026",
+    said: "Called on the U.S. to create an AI watchdog that can check the most powerful AI before it's released, and slow the whole industry down if the dangers grow.",
+    sources: [
+      { label: "Axios", url: "https://axios.com/2026/07/14/demis-hassabis-ai-regulation-google-deepmind" }
+    ]
+  },
+  {
+    name: "Brad Smith",
+    role: "President of Microsoft",
+    when: "October 2026",
+    said: "Called 2026 a \"sobering year\" for AI safety and said new AI safety laws are urgently needed so safety can catch up.",
+    sources: [
+      { label: "TimesLIVE / Reuters", url: "https://www.timeslive.co.za/news/sci-tech/2026-10-14-google-deepminds-hassabis-calls-ai-hacks-early-warning-shots/" }
+    ]
+  },
+  {
+    name: "Sam Altman",
+    role: "CEO of OpenAI",
+    when: "2023",
+    said: "Told the Senate that regulating AI is essential and proposed a government agency that could license the most powerful AI and take a license away. (In 2026 he has argued against requiring government approval before release.)",
+    sources: [
+      { label: "NBC News (2023)", url: "https://www.nbcnews.com/tech/tech-news/openai-ceo-embraces-government-regulation-senate-hearing-rcna83931" },
+      { label: "His 2026 position", url: "https://thenextweb.com/news/altman-congress-ai-model-approvals" }
+    ]
   }
 ];

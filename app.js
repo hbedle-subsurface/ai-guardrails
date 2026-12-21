@@ -246,6 +246,24 @@
     });
   }
 
+  function renderLeaders() {
+    var wrap = $("leaderList"); if (!wrap) return;
+    (window.LEADERS || []).forEach(function (l) {
+      var src = el("p", { class: "leader-src" });
+      (l.sources || []).forEach(function (s, i) {
+        if (!safeUrl(s.url)) return;
+        if (src.childNodes.length) src.appendChild(document.createTextNode(", "));
+        src.appendChild(el("a", { href: s.url, target: "_blank", rel: "noopener", text: s.label }));
+      });
+      if (src.childNodes.length) src.insertBefore(document.createTextNode("Source: "), src.firstChild);
+      wrap.appendChild(el("article", { class: "leader" }, [
+        el("p", { class: "leader-said", text: l.said }),
+        el("p", { class: "leader-who" }, [el("strong", { text: l.name }), el("span", { text: l.role + ", " + l.when })]),
+        src
+      ]));
+    });
+  }
+
   function iconSvg(id) {
     var inner = (window.ICONS && window.ICONS[id]) || '<circle cx="16" cy="16" r="10"/>';
     return '<svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + inner + "</svg>";
@@ -660,6 +678,7 @@
     STATES.forEach(function (s) { sel.appendChild(el("option", { value: s[0], text: s[1] })); });
     renderNews();
     renderConcerns();
+    renderLeaders();
     loadMembers();
     $("lookupForm").addEventListener("submit", onLookup);
     $("repSelect").addEventListener("change", onRepPick);
