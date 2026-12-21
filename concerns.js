@@ -19,7 +19,7 @@
  */
 
 window.SITE = {
-  title: "Parents for AI Safety: Write to Congress",
+  title: "AI Rules Now",
   asOf: "December 21, 2026",
   newCongressDate: "2027-01-03",
 
@@ -30,7 +30,7 @@ window.SITE = {
 
   // The message people copy into texts, emails, church bulletins, and group chats.
   // The page's web address is added to the end automatically.
-  shareMessage: "Worried about AI data centers raising electric bills, or about AI and our kids? Some parents made a free, simple page that helps you write to your U.S. senators and representative about it. It takes about 5 minutes, no experience needed, and it's not tied to any political party."
+  shareMessage: "AI is raising our bills, coming for our jobs, and reaching our kids, and there are still no rules. AI Rules Now is a free, simple page that helps you tell your U.S. senators and representative to act. It takes about 5 minutes, no experience needed, and it's not tied to any political party."
 };
 
 window.NEWS = [
@@ -79,6 +79,16 @@ window.CONCERNS = [
     letter: "I am worried about the giant AI data centers being built across the country, and about who pays for them. Families should not get higher electric or water bills so that tech companies can grow. Please make AI data centers pay the full cost of the power and water they use. Make them tell the public how much they use and what tax breaks they get. And give local towns a real say before one is built. The same companies building these data centers are building powerful AI with no national safety rules at all, and that needs to change too."
   },
   {
+    id: "jobs",
+    title: "Protect jobs from being replaced by AI",
+    summary: "Help workers and families if AI takes jobs.",
+    now: "More companies say they are replacing workers with AI, but nobody officially keeps track of how many jobs are lost. A bill from Sen. Mark Warner (D-Virginia) and Sen. Josh Hawley (R-Missouri) would require big companies to report AI-related layoffs. Other bills would expand unemployment help and job training.",
+    sources: [
+      { label: "Bill to track AI layoffs", url: "https://www.supplychaindive.com/news/bipartisan-bill-ai-related-layoffs-hawley-warner/805621/" }
+    ],
+    letter: "I am worried about what AI will mean for working families. Congress can't fix a problem it can't see. Please require big companies to report when AI replaces workers, and make sure people who lose their jobs get real help, including unemployment support and training for new work."
+  },
+  {
     id: "kids",
     title: "Keep kids safe from AI chatbots",
     summary: "Some AI apps act like a \"friend\" to children, and some have hurt kids.",
@@ -99,16 +109,6 @@ window.CONCERNS = [
       { label: "NPR: four states sue AI companies", url: "https://opb.org/article/2026/12/16/states-sue-openai-meta-anthropic-and-chinese-ai-firms-over-safety" }
     ],
     letter: "AI companies should not be the only ones checking if their own products are safe. We test cars, medicine, and airplanes for safety. Powerful AI should be tested too, by someone outside the company, before it is released. Please also make companies report serious problems, and protect workers who speak up about safety."
-  },
-  {
-    id: "jobs",
-    title: "Protect jobs from being replaced by AI",
-    summary: "Help workers and families if AI takes jobs.",
-    now: "More companies say they are replacing workers with AI, but nobody officially keeps track of how many jobs are lost. A bill from Sen. Mark Warner (D-Virginia) and Sen. Josh Hawley (R-Missouri) would require big companies to report AI-related layoffs. Other bills would expand unemployment help and job training.",
-    sources: [
-      { label: "Bill to track AI layoffs", url: "https://www.supplychaindive.com/news/bipartisan-bill-ai-related-layoffs-hawley-warner/805621/" }
-    ],
-    letter: "I am worried about what AI will mean for working families. Congress can't fix a problem it can't see. Please require big companies to report when AI replaces workers, and make sure people who lose their jobs get real help, including unemployment support and training for new work."
   },
   {
     id: "deepfakes",

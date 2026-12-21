@@ -162,7 +162,7 @@
     parts.push(sig);
 
     return {
-      subject: "Please support strong safety rules for AI",
+      subject: "Please set strong rules for AI",
       body: parts.join("\n\n")
     };
   }
@@ -644,7 +644,7 @@
     var isApple = /iPhone|iPad|Macintosh/.test(navigator.userAgent);
     $("shareBlurb").value = msg;
     $("shareText").href = "sms:" + (isApple ? "&" : "?") + "body=" + encodeURIComponent(msg);
-    $("shareEmail").href = "mailto:?subject=" + encodeURIComponent("Have 5 minutes? Write to Congress about AI safety") +
+    $("shareEmail").href = "mailto:?subject=" + encodeURIComponent("Have 5 minutes? Tell Congress to set rules for AI") +
       "&body=" + encodeURIComponent("Hi,\n\n" + msg + "\n\nI just did it and it was easy. Thought you might want to as well.\n");
     $("shareFacebook").href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url);
     $("shareText").addEventListener("click", function () { track("share-text", "Shared by text"); });

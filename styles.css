@@ -391,7 +391,8 @@ textarea { resize: vertical; }
 .leader-src { margin: 0; font-size: 15px; color: var(--text-2); }
 
 /* headline: one sentence per line */
-.hero-sheet h1 { font-size: 38px; max-width: none; }
+.hero-sheet h1 { font-size: 36px; max-width: none; }
+@media (min-width: 1181px) { .hero-sheet { padding-right: 36px; } }
 .hero-sheet h1 span { display: block; }
 @media (min-width: 1000px) { .opening { grid-template-columns: minmax(0, 2fr) minmax(320px, 1fr); } }
 @media (min-width: 1000px) and (max-width: 1180px) { .hero-sheet h1 { font-size: 30px; } .hero-sheet { padding-right: 32px; } }

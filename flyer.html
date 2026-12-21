@@ -3,14 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Flyer: Write to Congress about AI safety</title>
+  <title>AI Rules Now flyer</title>
   <meta name="robots" content="noindex">
-  <link rel="stylesheet" href="styles.css?v=20261221c">
+  <link rel="stylesheet" href="styles.css?v=20261221d">
   <style>
     @page { size: letter; margin: 0.6in; }
     body { background: #fff; font-size: 21px; }
     .flyer { max-width: 7.2in; margin: 40px auto; padding: 0 24px; }
-    .flyer .dear { font-family: var(--serif); font-style: italic; color: var(--ink); font-size: 22px; margin: 0 0 6px; }
+    .flyer .brand { font-weight: 600; color: var(--ink); font-size: 20px; margin: 0 0 14px; padding-bottom: 10px; border-bottom: 2px solid var(--ink); }
+    .flyer .sub { font-family: var(--serif); font-style: italic; color: var(--ink); font-size: 26px; margin: -8px 0 20px; }
     .flyer h1 { font-family: var(--serif); color: var(--ink); font-weight: 600; font-size: 46px; line-height: 1.15; margin: 0 0 22px; }
     .flyer p { margin: 0 0 14px; }
     .scan { display: flex; gap: 28px; align-items: center; margin: 30px 0; padding: 22px; border: 2px solid var(--ink); border-radius: 8px; }
@@ -24,9 +25,10 @@
 </head>
 <body>
   <main class="flyer">
-    <p class="dear">Dear neighbor,</p>
-    <h1>Worried about AI data centers and your electric bill? Tell Congress in 5 minutes.</h1>
-    <p>A group of parents made a free, simple page that helps you write to your two U.S. senators and your U.S. representative about AI: data centers and electric bills, kids and chatbots, jobs, scams, and safety rules for AI.</p>
+    <p class="brand">AI Rules Now</p>
+    <h1>AI is raising our bills, coming for our jobs, and reaching our kids.</h1>
+    <p class="sub">Tell Congress to set the rules. It takes 5 minutes.</p>
+    <p>AI Rules Now is a free, simple page that helps you write to your two U.S. senators and your U.S. representative about AI: data centers and electric bills, jobs, kids and chatbots, scams, and safety rules.</p>
     <p>You don't need to know anything about technology or politics. The page finds your members of Congress and helps you write the letter.</p>
     <div class="scan">
       <div id="qr"></div>
@@ -39,7 +41,7 @@
     <p class="foot">Free. Not tied to any political party. Nothing you type is saved.</p>
     <p class="noprint"><button type="button" class="btn primary" onclick="window.print()">Print this flyer</button></p>
   </main>
-  <script src="qr.js?v=20261221c"></script>
+  <script src="qr.js?v=20261221d"></script>
   <script>
     (function () {
       // The site's address: the folder this flyer lives in.
