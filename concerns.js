@@ -208,3 +208,12 @@ window.LEADERS = [
     ]
   }
 ];
+
+/*
+ * CONTACT_OVERRIDES: if a member's "message form" button goes to the wrong page,
+ * put the right link here. Use the member's ID from bioguide.congress.gov
+ * (it looks like "B001234"). Example:
+ *   "B001234": "https://example.house.gov/contact/email-me",
+ */
+window.CONTACT_OVERRIDES = {
+};

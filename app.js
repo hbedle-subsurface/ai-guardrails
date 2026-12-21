@@ -538,64 +538,161 @@
       return;
     }
     setStatus("buildStatus", "");
-    var out = $("letters"); out.innerHTML = "";
-    rec.forEach(function (m) {
+    app.letters = rec.map(function (m) {
       var L = buildLetter({ member: m, sender: app.sender, concerns: concerns, story: story });
-      out.appendChild(letterCard(m, L));
+      return { m: m, subject: L.subject, body: L.body, sent: false };
     });
+    app.current = 0;
+    $("allDone").hidden = true;
+    renderWizard();
     track("letters-written", "Wrote letters (" + rec.length + ")");
     concerns.forEach(function (c) { track("issue-" + c.id, "Issue: " + c.title); });
     $("step3").hidden = false;
     $("step3").scrollIntoView();
   }
 
-  function letterCard(m, L) {
-    var ta = el("textarea", { class: "sheet-input", "aria-label": "Letter to " + m.fullName });
-    ta.value = L.body;
-    var subj = el("input", { value: L.subject, "aria-label": "Subject line" });
-    var status = el("span", { class: "status", role: "status", "aria-live": "polite" });
+  // ---------------------------------------------------------------
+  // Step 3: guided, one letter at a time
+  // ---------------------------------------------------------------
+  function shortName(m) { return (m.type === "sen" ? "Sen. " : m.state === "PR" ? "Res. Comm. " : NO_SENATORS[m.state] ? "Del. " : "Rep. ") + m.last; }
 
-    var copyBtn = el("button", { type: "button", class: "btn primary", text: "1. Copy my letter" });
+  function renderWizard() {
+    var out = $("letters"); out.innerHTML = "";
+    var items = app.letters, i = app.current, it = items[i], m = it.m;
+    var sentCount = items.filter(function (x) { return x.sent; }).length;
+
+    // progress + letter tabs
+    var bar = el("div", { class: "progress-bar", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": String(items.length), "aria-valuenow": String(sentCount), "aria-label": "Letters sent" });
+    var fill = el("span"); fill.style.width = (100 * sentCount / items.length) + "%"; bar.appendChild(fill);
+    var pills = el("div", { class: "pills", role: "tablist", "aria-label": "Your letters" });
+    items.forEach(function (x, k) {
+      var b = el("button", { type: "button", class: "pill" + (k === i ? " current" : "") + (x.sent ? " sent" : ""), role: "tab", "aria-selected": k === i ? "true" : "false" },
+        [el("span", { class: "pill-num", text: x.sent ? "\u2713" : String(k + 1) }), shortName(x.m)]);
+      b.addEventListener("click", function () { app.current = k; renderWizard(); });
+      pills.appendChild(b);
+    });
+    out.appendChild(el("div", { class: "progress" }, [
+      el("p", { class: "progress-text", text: "Letter " + (i + 1) + " of " + items.length + (sentCount ? "  (" + sentCount + " sent)" : "") }),
+      bar, pills
+    ]));
+
+    // the letter
+    var ta = el("textarea", { class: "sheet-input", "aria-label": "Letter to " + m.fullName });
+    ta.value = it.body;
+    ta.addEventListener("input", function () { it.body = ta.value; });
+    var subj = el("input", { value: it.subject, "aria-label": "Subject line" });
+    subj.addEventListener("input", function () { it.subject = subj.value; });
+    var letterCol = el("div", { class: "letter" }, [
+      el("div", { class: "letter-head" }, [
+        el("h3", { text: "Your letter to " + titleFor(m) + " " + m.fullName }),
+        el("p", { class: "small", text: roleLabel(m) + ". You can change any words before you send it." })
+      ]),
+      el("label", { class: "subject" }, ["Subject line", subj]),
+      ta
+    ]);
+
+    // the four steps
+    var link = contactLink(m);
+    var s1status = el("span", { class: "status", role: "status", "aria-live": "polite" });
+    var copyBtn = el("button", { type: "button", class: "btn primary", text: "Copy my letter" });
     copyBtn.addEventListener("click", function () {
       track("letter-copied", "Copied a letter");
-      copyText(ta.value).then(function () {
-        status.textContent = "Copied! Now click the next button."; status.className = "status ok";
-      }, function () {
-        ta.select(); status.textContent = "Your letter is highlighted. Press Ctrl+C (or Cmd+C on a Mac) to copy it."; status.className = "status err";
-      });
+      copyText(ta.value).then(function () { s1status.textContent = "Copied! Now do step 2."; s1status.className = "status ok"; },
+        function () { ta.focus(); ta.select(); s1status.textContent = "Your letter is highlighted. Press Ctrl+C (or Cmd+C on a Mac) to copy it."; s1status.className = "status err"; });
     });
 
-    var form = safeUrl(m.contactForm) || safeUrl(m.url);
-    var openBtn = form
-      ? el("a", { class: "btn", href: form, target: "_blank", rel: "noopener", text: "2. Open their message form" })
-      : el("span", { class: "small", text: "We don't have their message form. You can find it at senate.gov or house.gov." });
+    var step2 = [el("h4", { text: "Open their message form" })];
+    if (link) {
+      var open = el("a", { class: "btn", href: link.url, target: "_blank", rel: "noopener",
+        text: link.kind === "form" ? "Open " + shortName(m) + "'s message form" : link.kind === "contact" ? "Open " + shortName(m) + "'s contact page" : "Open " + shortName(m) + "'s website" });
+      open.addEventListener("click", function () { track("form-opened-" + m.type, "Opened a " + (m.type === "sen" ? "senator's" : "representative's") + " message form"); });
+      step2.push(open);
+      var tip = link.kind === "form"
+        ? "It opens in a new tab. Keep this page open, because you'll come back here."
+        : link.kind === "contact"
+        ? "It opens in a new tab. Look for a button like \u201cEmail Me,\u201d \u201cWrite Me,\u201d or \u201cContact Form.\u201d They may ask for your ZIP code or address first, to check that you live in their district. That's normal."
+        : "It opens their website in a new tab. Look for \u201cContact\u201d at the top of the page.";
+      step2.push(el("p", { class: "tip", text: tip }));
+      if (link.home && link.home !== link.url) {
+        step2.push(el("p", { class: "tip" }, ["Page didn't load? ", el("a", { href: link.home, target: "_blank", rel: "noopener", text: "Try their homepage" }), " and click \u201cContact.\u201d"]));
+      }
+    } else {
+      step2.push(el("p", { class: "tip" }, ["We don't have a link for this office. Find them at ",
+        el("a", { href: m.type === "sen" ? "https://www.senate.gov/senators/senators-contact.htm" : "https://www.house.gov/representatives", target: "_blank", rel: "noopener", text: m.type === "sen" ? "senate.gov" : "house.gov" }), "."]));
+    }
 
-    if (form) openBtn.addEventListener("click", function () { track("form-opened-" + m.type, "Opened a " + (m.type === "sen" ? "senator's" : "representative's") + " message form"); });
-    var dl = el("button", { type: "button", class: "btn", text: "Save a copy" });
+    var s = app.sender, parts = s.name.trim().split(/\s+/);
+    var rows = [
+      ["First name", parts.length > 1 ? parts.slice(0, -1).join(" ") : parts[0] || ""], ["Last name", parts.length > 1 ? parts[parts.length - 1] : ""],
+      ["Street address", s.street], ["City", s.city], ["State", stateName(s.state)], ["ZIP code", s.zip],
+      ["Email", s.email], ["Subject", it.subject]
+    ].filter(function (r) { return r[1]; });
+    var table = el("dl", { class: "fields" });
+    rows.forEach(function (r) {
+      var b = el("button", { type: "button", class: "copy-mini", text: "Copy", "aria-label": "Copy " + r[0] });
+      b.addEventListener("click", function () {
+        var val = r[0] === "Subject" ? subj.value : r[1];
+        copyText(val).then(function () { b.textContent = "Copied"; b.classList.add("done"); setTimeout(function () { b.textContent = "Copy"; b.classList.remove("done"); }, 1800); });
+      });
+      table.appendChild(el("div", { class: "field" }, [el("dt", { text: r[0] }), el("dd", { text: r[1] }), b]));
+    });
+    var tips = el("ul", { class: "form-tips" }, [
+      el("li", null, [el("strong", { text: "Title or prefix: " }), "pick Mr., Mrs., Ms., or whatever you like."]),
+      el("li", null, [el("strong", { text: "Topic or issue: " }), "choose Technology, Science, Energy, or Other."]),
+      el("li", null, [el("strong", { text: "Want a response? " }), "choose Yes."]),
+      el("li", null, [el("strong", { text: "Message box: " }), "click inside it and paste your letter. On a computer, right-click and choose Paste, or press Ctrl+V. On a phone, press and hold, then tap Paste."]),
+      el("li", null, [el("strong", { text: "\u201cI'm not a robot\u201d box: " }), "just check it."])
+    ]);
+
+    var last = items.every(function (x, k) { return x.sent || k === i; });
+    var sentBtn = el("button", { type: "button", class: "btn primary", text: it.sent ? "Already sent. Go to the next letter" : last ? "I sent it. I'm all done!" : "I sent it. Next letter" });
+    sentBtn.addEventListener("click", function () {
+      if (!it.sent) { it.sent = true; track("letter-sent-" + m.type, "Sent a letter to a " + (m.type === "sen" ? "senator" : "representative")); }
+      var next = -1;
+      for (var k = 1; k <= items.length; k++) { var j = (i + k) % items.length; if (!items[j].sent) { next = j; break; } }
+      if (next === -1) {
+        renderWizard(); $("allDone").hidden = false; $("allDone").scrollIntoView({ block: "center" });
+        track("all-letters-sent", "Sent all letters");
+      } else { app.current = next; renderWizard(); $("step3").scrollIntoView(); }
+    });
+
+    var dl = el("button", { type: "button", class: "linklike", text: "Save a copy" });
     dl.addEventListener("click", function () {
       var blob = new Blob(["Subject: " + subj.value + "\n\n" + ta.value], { type: "text/plain" });
       var a = el("a", { href: URL.createObjectURL(blob), download: "Letter to " + titleFor(m) + " " + m.last + ".txt" });
       document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
     });
-
-    var pr = el("button", { type: "button", class: "btn", text: "Print it to mail" });
+    var pr = el("button", { type: "button", class: "linklike", text: "Print it to mail" });
     pr.addEventListener("click", function () { track("letter-printed", "Printed a letter"); printLetter(m, ta.value); });
-
-    var callKids = [el("p", null, [el("strong", { text: "Prefer to call? " }), m.phone ? "Call " + m.phone + " and say:" : "Call their office and say:"]),
-      el("p", { class: "script", text: "\u201cHi, my name is " + (app.sender ? app.sender.name : "___") + ", and I live in " + (app.sender ? app.sender.zip : "___") + ". I'm calling to ask " + titleFor(m) + " " + m.last + " to support strong safety rules for AI. Thank you.\u201d" })];
-    if (m.address) callKids.push(el("p", { class: "small", text: "Mailing address: " + titleFor(m) + " " + m.fullName + ", " + m.address }));
-    var extra = el("div", { class: "call" }, callKids);
-
-    return el("div", { class: "letter" }, [
-      el("div", { class: "letter-head" }, [
-        el("h3", { text: "Letter to " + titleFor(m) + " " + m.fullName }),
-        el("p", { class: "small", text: roleLabel(m) })
-      ]),
-      el("label", { class: "subject" }, ["Subject line (if their form asks for one)", subj]),
-      ta,
-      el("div", { class: "actions" }, [copyBtn, openBtn, dl, pr, status]),
-      extra
+    var help = el("details", { class: "trouble" }, [
+      el("summary", { text: "Having trouble? Other ways to reach them" }),
+      el("p", null, [el("strong", { text: "Call: " }), m.phone ? el("a", { href: "tel:" + m.phone.replace(/[^\d+]/g, ""), text: m.phone }) : "their office", ". Say:"]),
+      el("p", { class: "script", text: "\u201cHi, my name is " + s.name + ", and I live in " + s.zip + ". I'm calling to ask " + titleFor(m) + " " + m.last + " to support strong rules for AI. Thank you.\u201d" }),
+      el("p", null, [el("strong", { text: "Mail: " }), titleFor(m) + " " + m.fullName + (m.address ? ", " + m.address : "") + ". ", pr, " or ", dl, "."])
     ]);
+
+    var steps = el("ol", { class: "send-steps" }, [
+      el("li", null, [el("h4", { text: "Copy your letter" }), copyBtn, s1status]),
+      el("li", null, step2),
+      el("li", null, [el("h4", { text: "Fill in their form" }), el("p", { class: "tip", text: "Tap Copy next to anything their form asks for, then paste it in." }), table, tips]),
+      el("li", null, [el("h4", { text: "Send it, then come back" }), el("p", { class: "tip", text: "Click Submit or Send on their form. Then come back to this tab and tap the button below." }), sentBtn])
+    ]);
+    var stepsCol = el("aside", { class: "send-panel", "aria-label": "How to send this letter" }, [
+      el("h3", { text: "Send it in 4 steps" }), steps, help
+    ]);
+
+    out.appendChild(el("div", { class: "two-col send" }, [letterCol, stepsCol]));
+  }
+
+  /** Best link for sending a message: a direct form if we know it, else the House "contact" page, else the homepage. */
+  function contactLink(m) {
+    var o = (typeof window !== "undefined" && window.CONTACT_OVERRIDES) || {};
+    if (safeUrl(o[m.id])) return { url: o[m.id], kind: "form", home: safeUrl(m.url) };
+    if (safeUrl(m.contactForm)) return { url: m.contactForm, kind: "form", home: safeUrl(m.url) };
+    var home = safeUrl(m.url);
+    if (home && m.type === "rep" && /\.house\.gov/i.test(home)) return { url: home.replace(/\/+$/, "") + "/contact", kind: "contact", home: home };
+    if (home) return { url: home, kind: "home", home: home };
+    return null;
   }
 
   function printLetter(m, body) {

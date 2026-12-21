@@ -397,3 +397,65 @@ textarea { resize: vertical; }
 @media (min-width: 1000px) { .opening { grid-template-columns: minmax(0, 2fr) minmax(320px, 1fr); } }
 @media (min-width: 1000px) and (max-width: 1180px) { .hero-sheet h1 { font-size: 30px; } .hero-sheet { padding-right: 32px; } }
 @media (max-width: 680px) { .hero-sheet h1 { font-size: 27px; } }
+
+/* ================= Step 3 guided sending ================= */
+.progress { margin: 8px 0 24px; }
+.progress-text { margin: 0 0 8px; font-weight: 600; font-size: 18px; }
+.progress-bar { height: 10px; background: #D5DDE8; border-radius: 999px; overflow: hidden; }
+.progress-bar span { display: block; height: 100%; background: var(--ok); border-radius: 999px; transition: width .3s; }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.pill {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 16px 8px 8px;
+  font: 500 16px var(--sans); color: var(--text); background: var(--paper);
+  border: 2px solid var(--line); border-radius: 999px; cursor: pointer;
+}
+.pill.current { border-color: var(--ink); color: var(--ink); font-weight: 600; }
+.pill-num { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: #E9EEF7; color: var(--ink); font-weight: 600; font-size: 15px; }
+.pill.current .pill-num { background: var(--ink); color: #fff; }
+.pill.sent .pill-num { background: var(--ok); color: #fff; }
+
+.send-panel { background: var(--paper); border: 2px solid var(--ink); border-radius: 10px; padding: 22px 24px; }
+.send-panel > h3 { margin: 0 0 14px; font-size: 21px; }
+.send-steps { list-style: none; margin: 0; padding: 0; counter-reset: s; }
+.send-steps > li { counter-increment: s; position: relative; padding: 0 0 22px 46px; }
+.send-steps > li::before {
+  content: counter(s); position: absolute; left: 0; top: 0; width: 32px; height: 32px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--ink); color: #fff; font-weight: 600; font-size: 16px;
+}
+.send-steps > li:not(:last-child)::after { content: ""; position: absolute; left: 15px; top: 36px; bottom: 6px; width: 2px; background: var(--line); }
+.send-steps h4 { margin: 2px 0 10px; font-size: 18px; }
+.send-steps .btn { max-width: 100%; white-space: normal; text-align: center; }
+.send-steps .status { display: block; margin-top: 8px; }
+.tip { margin: 10px 0 0; font-size: 16px; color: var(--text-2); }
+
+.fields { margin: 12px 0 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.field { display: grid; grid-template-columns: 112px 1fr auto; gap: 10px; align-items: center; padding: 8px 10px; border-top: 1px solid var(--line); font-size: 16px; }
+.field:first-child { border-top: 0; }
+.field dt { color: var(--text-2); font-size: 14.5px; }
+.field dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.copy-mini { font: 600 14px var(--sans); color: var(--ink); background: #EEF2F9; border: 1px solid #C9D3E3; border-radius: 6px; padding: 6px 12px; min-height: 36px; cursor: pointer; }
+.copy-mini.done { background: var(--ok); border-color: var(--ok); color: #fff; }
+.form-tips { margin: 14px 0 0; padding-left: 20px; font-size: 16px; }
+.form-tips li { margin: 6px 0; }
+
+.trouble { border-top: 1px solid var(--line); padding-top: 12px; font-size: 16px; }
+.trouble summary { cursor: pointer; color: var(--ink); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+.trouble p { margin: 10px 0 0; }
+.trouble .script { font-family: var(--serif); font-style: italic; color: var(--ink); }
+.linklike { font: inherit; color: var(--ink); background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+#allDone { margin-top: 28px; }
+
+@media (min-width: 1000px) {
+  .two-col.send { grid-template-columns: minmax(0, 1.25fr) minmax(360px, 1fr); }
+  .two-col.send .send-panel { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto; }
+}
+@media (max-width: 999px) {
+  .two-col.send .send-panel { order: -1; }
+  .two-col.send .sheet-input { min-height: 320px; }
+}
+@media (max-width: 680px) {
+  .send-panel { padding: 18px 16px; }
+  .send-steps > li { padding-left: 42px; }
+  .field { grid-template-columns: 1fr auto; }
+  .field dt { grid-column: 1 / -1; }
+}

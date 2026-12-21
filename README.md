@@ -67,6 +67,8 @@ Besides page visits, the site also counts the key steps people take. These show 
 | `letter-copied` | Someone copied a letter to send it |
 | `form-opened-sen` / `form-opened-rep` | Someone opened a senator's or representative's message form, which is the best sign a letter was sent |
 | `letter-printed` | Someone printed a letter to mail |
+| `letter-sent-sen` / `letter-sent-rep` | Someone tapped **"I sent it"** after sending a letter. This is your best count of letters actually sent. |
+| `all-letters-sent` | Someone finished sending all of their letters |
 | `share-text`, `share-email`, `share-facebook`, `share-copy-link`, `share-copy-message` | How people are passing it on |
 | `print-flyer` | Someone printed a flyer |
 
@@ -76,8 +78,12 @@ Only the step is counted, never what anyone typed: no names, addresses, or lette
 
 Browsers save copies of the site's files to load faster. That means your changes might not show up right away. To make sure everyone gets the newest version:
 
-1. In `index.html`, near the top and bottom, find `?v=20261221e` (it appears 4 times). Change it to something new, like `?v=20261221e`, everywhere it appears. Do the same in `flyer.html`.
+1. In `index.html`, near the top and bottom, find `?v=20261221g` (it appears 4 times). Change it to something new, like `?v=20261221g`, everywhere it appears. Do the same in `flyer.html`.
 2. On your own computer, press **Ctrl+Shift+R** (Windows) or **Cmd+Shift+R** (Mac) to reload the page fresh.
+
+## Fixing a member's message-form link
+
+Step 3 sends people straight to each member's message form when the public data includes one (most senators). For House members, it opens their website's **Contact** page, which leads to the message form. If a link goes to the wrong place, open `concerns.js`, find `CONTACT_OVERRIDES` at the bottom, and add a line with the member's ID and the right link, for example `"B001234": "https://example.house.gov/contact/email-me",`. You can look up IDs at bioguide.congress.gov.
 
 ## Keeping the content current
 
